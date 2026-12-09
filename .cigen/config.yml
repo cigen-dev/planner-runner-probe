@@ -28,6 +28,20 @@ workflows:
         inputs: ['src/**']
         steps:
           - run: { name: Test, command: sh src/build.sh }
+  mixed:
+    skip: planner
+    planner:
+      runs_on: ubuntu-latest
+    jobs:
+      mixed_build:
+        inputs: ['src/**']
+        steps:
+          - run: { name: Build, command: sh src/build.sh }
+      mixed_test:
+        needs: [mixed_build]
+        inputs: ['src/**']
+        steps:
+          - run: { name: Test, command: sh src/build.sh }
   tools:
     jobs:
       slim_tools:
