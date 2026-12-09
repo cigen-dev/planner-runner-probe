@@ -1,0 +1,36 @@
+provider: github
+workflows:
+  latest:
+    skip: planner
+    planner:
+      runs_on: ubuntu-latest
+    jobs:
+      build:
+        inputs: ['src/**']
+        steps:
+          - run: { name: Build, command: sh src/build.sh }
+      test:
+        needs: [build]
+        inputs: ['src/**']
+        steps:
+          - run: { name: Test, command: sh src/build.sh }
+  slim:
+    skip: planner
+    planner:
+      runs_on: ubuntu-slim
+    jobs:
+      slim_build:
+        inputs: ['src/**']
+        steps:
+          - run: { name: Build, command: sh src/build.sh }
+      slim_test:
+        needs: [slim_build]
+        inputs: ['src/**']
+        steps:
+          - run: { name: Test, command: sh src/build.sh }
+  tools:
+    jobs:
+      slim_tools:
+        github: { runs-on: ubuntu-slim }
+        steps:
+          - run: { name: Tools, command: 'nproc; free -m; zstd --version; tar --version | head -1; git --version; cat /etc/os-release | head -2' }
